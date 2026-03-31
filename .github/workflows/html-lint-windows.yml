@@ -1,0 +1,20 @@
+name: Cek kode HTML
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install HTML Linter
+        run: npm install -g htmlhint
+
+      - name: Periksa HTML
+        run: htmlhint "**/*.html"
